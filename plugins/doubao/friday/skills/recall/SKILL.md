@@ -1,6 +1,9 @@
 ---
 name: recall
 description: Retrieve durable project, user, and decision context from friday before substantial work.
+metadata:
+  display_name: "Friday 召回"
+  display_description: "Retrieve durable project, user, and decision context from friday before substantial work."
 ---
 
 # Recall

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import re
 import json
 import shutil
 import subprocess
@@ -34,6 +35,13 @@ SOURCE = ROOT / "source"
 UPSTREAM = "PreSeen/cosens-plugin"
 BRAND_WORDS = (("CoSens", "Friday"), ("Cosens", "Friday"), ("cosens", "friday"))
 GENERATED = ("plugins", ".codebuddy-plugin")
+DOUBAO_SKILL_NAMES = {
+    "recall": "Friday 召回",
+    "remember": "Friday 记忆",
+    "document": "Friday 文档上传",
+    "workflow": "Friday Recipe",
+}
+
 PROMPTS = {
     "recall": "Recall prior decisions for this project.",
     "remember": "Remember the durable conclusion from this task.",
@@ -81,7 +89,8 @@ def rebrand(text: str) -> str:
 
 def write_skills(upstream: Path, dest: Path, extra_front_matter=None) -> None:
     """Copy the upstream skills with the Friday brand. Qwen Work also wants display_name,
-    author, version and initial_prompt in the front matter, which extra_front_matter adds."""
+    author, version and initial_prompt in the front matter, and Doubao wants a metadata block;
+    extra_front_matter(name, description) returns the lines to add."""
     for skill in sorted((upstream / "skills").iterdir()):
         target = dest / skill.name
         shutil.copytree(skill, target, ignore=shutil.ignore_patterns("__pycache__"))
@@ -91,7 +100,8 @@ def write_skills(upstream: Path, dest: Path, extra_front_matter=None) -> None:
         if extra_front_matter:
             skill_md = target / "SKILL.md"
             _, front, body = skill_md.read_text(encoding="utf-8").split("---\n", 2)
-            skill_md.write_text("---\n" + front + extra_front_matter(skill.name) + "---\n" + body, encoding="utf-8")
+            description = re.search(r"^description: (.*)$", front, re.M).group(1)
+            skill_md.write_text("---\n" + front + extra_front_matter(skill.name, description) + "---\n" + body, encoding="utf-8")
 
 
 def write_workbuddy(dest: Path, upstream: Path, m: dict, b: dict) -> None:
@@ -118,7 +128,14 @@ def write_workbuddy(dest: Path, upstream: Path, m: dict, b: dict) -> None:
 
 def write_doubao(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     """Doubao package: plugin.json with the com.doubao extension, mcp.json, skills, icon."""
-    write_skills(upstream, dest / "skills")
+    def metadata(name: str, description: str) -> str:
+        return (
+            "metadata:\n"
+            f"  display_name: {json.dumps(DOUBAO_SKILL_NAMES[name], ensure_ascii=False)}\n"
+            f"  display_description: {json.dumps(description, ensure_ascii=False)}\n"
+        )
+
+    write_skills(upstream, dest / "skills", metadata)
     icon = dest / "com.doubao" / "assets"
     icon.mkdir(parents=True)
     shutil.copyfile(SOURCE / "logo.png", icon / "plugin-icon.png")
@@ -166,7 +183,7 @@ def write_qwenwork(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     mcp = {"mcpServers": {b["name"]: {"type": "http", "url": b["mcpUrl"], "auth_type": "oauth"}}}
     (connector / ".mcp.json").write_text(dump(mcp), encoding="utf-8")
 
-    def front(name: str) -> str:
+    def front(name: str, _description: str) -> str:
         return (
             f"display_name: {b['displayName']} {name}\n"
             f"author: {b['author']['name']}\n"

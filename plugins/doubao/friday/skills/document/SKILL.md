@@ -1,6 +1,9 @@
 ---
 name: document
 description: Upload authorized long files and documents to friday with document_upload so they become searchable memory.
+metadata:
+  display_name: "Friday 文档上传"
+  display_description: "Upload authorized long files and documents to friday with document_upload so they become searchable memory."
 ---
 
 # Document

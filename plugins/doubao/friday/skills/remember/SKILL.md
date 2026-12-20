@@ -1,6 +1,9 @@
 ---
 name: remember
 description: Save short, confirmed-durable preferences, decisions, conventions, and summaries to friday with memory_write.
+metadata:
+  display_name: "Friday 记忆"
+  display_description: "Save short, confirmed-durable preferences, decisions, conventions, and summaries to friday with memory_write."
 ---
 
 # Remember
