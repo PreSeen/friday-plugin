@@ -1,0 +1,22 @@
+{
+  "name": "friday-plugin",
+  "description": "Friday plugins for WorkBuddy and CodeBuddy.",
+  "owner": {
+    "name": "星尘纪元",
+    "url": "https://friday.stardust.ai/"
+  },
+  "plugins": [
+    {
+      "name": "friday",
+      "source": "./plugins/workbuddy/friday",
+      "description": "Friday Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.",
+      "version": "0.6.19",
+      "category": "productivity",
+      "homepage": "https://friday.stardust.ai/",
+      "author": {
+        "name": "星尘纪元",
+        "url": "https://friday.stardust.ai/"
+      }
+    }
+  ]
+}

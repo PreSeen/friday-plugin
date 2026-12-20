@@ -1,0 +1,36 @@
+{
+  "name": "friday",
+  "version": "0.6.19",
+  "description": "Friday Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.",
+  "author": {
+    "name": "星尘纪元",
+    "url": "https://friday.stardust.ai/"
+  },
+  "homepage": "https://friday.stardust.ai/",
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.doubao": {
+      "displayName": {
+        "zh": "Friday",
+        "en": "Friday"
+      },
+      "description": {
+        "zh": "Friday 记忆与 RSI：召回并保存长期上下文、上传文档，复用从已完成工作中学到的 Recipe。",
+        "en": "Friday Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work."
+      },
+      "icon": "./com.doubao/assets/plugin-icon.png",
+      "mcpServers": {
+        "friday": {
+          "displayName": {
+            "zh": "Friday",
+            "en": "Friday"
+          },
+          "displayDescription": {
+            "zh": "Friday 记忆与 RSI：召回并保存长期上下文、上传文档，复用从已完成工作中学到的 Recipe。",
+            "en": "Friday Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work."
+          }
+        }
+      }
+    }
+  }
+}

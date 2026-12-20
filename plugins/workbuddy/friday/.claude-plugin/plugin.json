@@ -1,0 +1,20 @@
+{
+  "name": "friday",
+  "displayName": "Friday",
+  "version": "0.6.19",
+  "description": "Friday Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.",
+  "author": {
+    "name": "星尘纪元",
+    "url": "https://friday.stardust.ai/"
+  },
+  "homepage": "https://friday.stardust.ai/",
+  "keywords": [
+    "memory",
+    "recipes",
+    "mcp",
+    "agent"
+  ],
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://friday.stardust.ai/legal/zh-CN/privacy-policy.html",
+  "termsOfServiceUrl": "https://friday.stardust.ai/legal/zh-CN/user-agreement.html"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "friday",
+  "displayName": "Friday",
+  "displayNameZh": "Friday",
+  "mcpUrl": "https://friday-rsi-cn.stardust-ai.com/mcp",
+  "homepage": "https://friday.stardust.ai/",
+  "privacyPolicyUrl": "https://friday.stardust.ai/legal/zh-CN/privacy-policy.html",
+  "termsOfServiceUrl": "https://friday.stardust.ai/legal/zh-CN/user-agreement.html",
+  "description": "Friday Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.",
+  "descriptionZh": "Friday 记忆与 RSI：召回并保存长期上下文、上传文档，复用从已完成工作中学到的 Recipe。",
+  "shortDescriptionZh": "记忆与可复用 Recipe",
+  "author": {"name": "星尘纪元", "url": "https://friday.stardust.ai/"},
+  "category": "productivity",
+  "qwenworkCategory": "developer_tools"
+}
