@@ -42,11 +42,14 @@ class FridayPackages(unittest.TestCase):
         workbuddy = json.loads((PLUGINS / 'workbuddy/friday/.mcp.json').read_text())
         doubao = json.loads((PLUGINS / 'doubao/friday/mcp.json').read_text())
         qwen = json.loads((PLUGINS / 'qwenwork/friday/connector/.mcp.json').read_text())
-        for config in (workbuddy, doubao, qwen):
+        for config in (workbuddy, doubao):
             self.assertEqual(['Friday'], list(config['mcpServers']))
             self.assertEqual(URL, config['mcpServers']['Friday']['url'])
+        # Qwen Work requires a lowercase server_key; it shows the connector name instead.
+        self.assertEqual(['friday'], list(qwen['mcpServers']))
+        self.assertEqual(URL, qwen['mcpServers']['friday']['url'])
         self.assertEqual('streamable-http', doubao['mcpServers']['Friday']['type'])
-        self.assertEqual('oauth', qwen['mcpServers']['Friday']['auth_type'])
+        self.assertEqual('oauth', qwen['mcpServers']['friday']['auth_type'])
         self.assertNotIn('headers', json.dumps([workbuddy, doubao, qwen]))
 
     def test_doubao_display_keys_match_mcp_servers(self):
@@ -60,7 +63,8 @@ class FridayPackages(unittest.TestCase):
 
     def test_qwen_connector_and_skills(self):
         info = json.loads((PLUGINS / 'qwenwork/friday/connector/connector.json').read_text())
-        self.assertEqual('Friday', info['server_key'])
+        self.assertEqual('friday', info['server_key'])
+        self.assertEqual('Friday', info['display_name'])
         for skill in (PLUGINS / 'qwenwork/friday/skills').iterdir():
             head = (skill / 'SKILL.md').read_text().split('---')[1]
             for key in ('name:', 'display_name:', 'author:', 'version:', 'initial_prompt:'):

@@ -196,7 +196,7 @@ def write_qwenwork(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     connector = dest / "connector"
     connector.mkdir(parents=True)
     info = {
-        "server_key": b["displayName"],
+        "server_key": b["name"],  # Qwen Work: 2-128 lowercase letters, digits, _ or -
         "display_name": b["displayName"],
         "display_name_cn": b["displayNameZh"],
         "description": b["descriptionZh"],
@@ -206,7 +206,7 @@ def write_qwenwork(dest: Path, upstream: Path, m: dict, b: dict) -> None:
         "tags": ["memory", "recipe"],
     }
     (connector / "connector.json").write_text(dump(info), encoding="utf-8")
-    mcp = {"mcpServers": {b["displayName"]: {"type": "http", "url": b["mcpUrl"], "auth_type": "oauth"}}}
+    mcp = {"mcpServers": {b["name"]: {"type": "http", "url": b["mcpUrl"], "auth_type": "oauth"}}}
     (connector / ".mcp.json").write_text(dump(mcp), encoding="utf-8")
 
     def front(name: str, _description: str) -> str:
