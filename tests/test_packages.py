@@ -26,8 +26,17 @@ class FridayPackages(unittest.TestCase):
         self.assertEqual([], [p for p in PLUGINS.rglob('*') if 'hook' in p.name.lower()])
 
     def test_all_skills_in_every_package(self):
-        for root in ('workbuddy/friday/skills', 'doubao/friday/skills', 'qwenwork/friday/skills'):
-            self.assertEqual(sorted(SKILLS), sorted(p.name for p in (PLUGINS / root).iterdir()))
+        workbuddy = PLUGINS / 'workbuddy/friday/skills'
+        self.assertEqual(sorted(SKILLS), sorted(p.name for p in workbuddy.iterdir()))
+        # Doubao and Qwen Work install skills outside a plugin namespace, so the names carry friday-.
+        for root in ('doubao/friday/skills', 'qwenwork/friday/skills'):
+            expected = sorted(f'friday-{name}' for name in SKILLS)
+            self.assertEqual(expected, sorted(p.name for p in (PLUGINS / root).iterdir()))
+            for skill in (PLUGINS / root).iterdir():
+                body = (skill / 'SKILL.md').read_text()
+                self.assertIn(f'\nname: {skill.name}\n', body, skill)
+                for name in SKILLS:
+                    self.assertNotIn(f'`{name}` skill', body, skill)
 
     def test_mcp_points_to_cn(self):
         workbuddy = json.loads((PLUGINS / 'workbuddy/friday/.mcp.json').read_text())

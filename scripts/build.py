@@ -87,16 +87,34 @@ def rebrand(text: str) -> str:
     return text
 
 
-def write_skills(upstream: Path, dest: Path, extra_front_matter=None) -> None:
+SKILL_PREFIX = "friday-"
+
+
+def prefixed(text: str, names) -> str:
+    """Point the skill names in front matter and in backticked cross-references at the prefixed names."""
+    for name in names:
+        text = re.sub(rf"^name: {name}$", f"name: {SKILL_PREFIX}{name}", text, flags=re.M)
+        text = text.replace(f"`{name}` skill", f"`{SKILL_PREFIX}{name}` skill")
+        text = text.replace(f"the {name} skill", f"the `{SKILL_PREFIX}{name}` skill")
+    return text
+
+
+def write_skills(upstream: Path, dest: Path, extra_front_matter=None, prefix=False) -> None:
     """Copy the upstream skills with the Friday brand. Qwen Work also wants display_name,
     author, version and initial_prompt in the front matter, and Doubao wants a metadata block;
-    extra_front_matter(name, description) returns the lines to add."""
-    for skill in sorted((upstream / "skills").iterdir()):
-        target = dest / skill.name
+    extra_front_matter(name, description) returns the lines to add.
+
+    prefix=True names each skill friday-<name>: Doubao and Qwen Work install skills one by one,
+    outside a plugin namespace, so bare names such as recall would collide with other plugins."""
+    skills = sorted((upstream / "skills").iterdir())
+    names = [skill.name for skill in skills]
+    for skill in skills:
+        target = dest / ((SKILL_PREFIX if prefix else "") + skill.name)
         shutil.copytree(skill, target, ignore=shutil.ignore_patterns("__pycache__"))
         for path in target.rglob("*"):
             if path.is_file() and path.suffix in (".md", ".txt", ".json"):
-                path.write_text(rebrand(path.read_text(encoding="utf-8")), encoding="utf-8")
+                text = rebrand(path.read_text(encoding="utf-8"))
+                path.write_text(prefixed(text, names) if prefix else text, encoding="utf-8")
         if extra_front_matter:
             skill_md = target / "SKILL.md"
             _, front, body = skill_md.read_text(encoding="utf-8").split("---\n", 2)
@@ -135,7 +153,7 @@ def write_doubao(dest: Path, upstream: Path, m: dict, b: dict) -> None:
             f"  display_description: {json.dumps(description, ensure_ascii=False)}\n"
         )
 
-    write_skills(upstream, dest / "skills", metadata)
+    write_skills(upstream, dest / "skills", metadata, prefix=True)
     icon = dest / "com.doubao" / "assets"
     icon.mkdir(parents=True)
     shutil.copyfile(SOURCE / "logo.png", icon / "plugin-icon.png")
@@ -191,7 +209,7 @@ def write_qwenwork(dest: Path, upstream: Path, m: dict, b: dict) -> None:
             f"initial_prompt: {PROMPTS[name]}\n"
         )
 
-    write_skills(upstream, dest / "skills", front)
+    write_skills(upstream, dest / "skills", front, prefix=True)
 
 
 def generate(out: Path, upstream: Path) -> None:

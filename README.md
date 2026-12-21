@@ -1,6 +1,6 @@
 # Friday plugin
 
-Friday plugin for WorkBuddy, Doubao and Qwen Work (千问办公). It connects your agent to the Friday MCP for China, `https://friday-rsi-cn.stardust-ai.com/mcp`, and adds four skills that tell the agent when to use it: `recall`, `remember`, `document` and `workflow`.
+Friday plugin for WorkBuddy, Doubao and Qwen Work (千问办公). It connects your agent to the Friday MCP for China, `https://friday-rsi-cn.stardust-ai.com/mcp`, and adds four skills that tell the agent when to use it: `recall`, `remember`, `document` and `workflow`. Doubao and Qwen Work install skills outside a plugin namespace, so there they are named `friday-recall`, `friday-remember`, `friday-document` and `friday-workflow`.
 
 适用于 WorkBuddy、豆包和千问办公的 Friday 插件：通过国内 Friday MCP 召回和保存长期上下文、上传文档、复用 Recipe。需要 Friday 账号。
 
