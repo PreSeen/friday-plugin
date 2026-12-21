@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "friday": {
+    "Friday": {
       "type": "http",
       "url": "https://friday-rsi-cn.stardust-ai.com/mcp",
       "auth_type": "oauth"

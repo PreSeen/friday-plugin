@@ -20,7 +20,7 @@
       },
       "icon": "./com.doubao/assets/plugin-icon.png",
       "mcpServers": {
-        "friday": {
+        "Friday": {
           "displayName": {
             "zh": "Friday",
             "en": "Friday"

@@ -147,7 +147,7 @@ def write_workbuddy(dest: Path, upstream: Path, m: dict, b: dict) -> None:
         "termsOfServiceUrl": b["termsOfServiceUrl"],
     }
     (dest / ".claude-plugin" / "plugin.json").write_text(dump(manifest), encoding="utf-8")
-    mcp = {"mcpServers": {b["name"]: {"type": "http", "url": b["mcpUrl"]}}}
+    mcp = {"mcpServers": {b["displayName"]: {"type": "http", "url": b["mcpUrl"]}}}
     (dest / ".mcp.json").write_text(dump(mcp), encoding="utf-8")
     shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
 
@@ -181,12 +181,12 @@ def write_doubao(dest: Path, upstream: Path, m: dict, b: dict) -> None:
                 "displayName": shown["displayName"],
                 "description": {"zh": b["descriptionZh"], "en": b["description"]},
                 "icon": "./com.doubao/assets/plugin-icon.png",
-                "mcpServers": {b["name"]: shown},
+                "mcpServers": {b["displayName"]: shown},
             }
         },
     }
     (dest / "plugin.json").write_text(dump(manifest), encoding="utf-8")
-    mcp = {"mcpServers": {b["name"]: {"type": "streamable-http", "url": b["mcpUrl"]}}}
+    mcp = {"mcpServers": {b["displayName"]: {"type": "streamable-http", "url": b["mcpUrl"]}}}
     (dest / "mcp.json").write_text(dump(mcp), encoding="utf-8")
     shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
 
@@ -196,7 +196,7 @@ def write_qwenwork(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     connector = dest / "connector"
     connector.mkdir(parents=True)
     info = {
-        "server_key": b["name"],
+        "server_key": b["displayName"],
         "display_name": b["displayName"],
         "display_name_cn": b["displayNameZh"],
         "description": b["descriptionZh"],
@@ -206,7 +206,7 @@ def write_qwenwork(dest: Path, upstream: Path, m: dict, b: dict) -> None:
         "tags": ["memory", "recipe"],
     }
     (connector / "connector.json").write_text(dump(info), encoding="utf-8")
-    mcp = {"mcpServers": {b["name"]: {"type": "http", "url": b["mcpUrl"], "auth_type": "oauth"}}}
+    mcp = {"mcpServers": {b["displayName"]: {"type": "http", "url": b["mcpUrl"], "auth_type": "oauth"}}}
     (connector / ".mcp.json").write_text(dump(mcp), encoding="utf-8")
 
     def front(name: str, _description: str) -> str:
