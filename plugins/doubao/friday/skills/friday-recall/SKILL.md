@@ -3,7 +3,7 @@ name: friday-recall
 description: Retrieve durable project, user, and decision context from friday before substantial work.
 metadata:
   display_name: "Friday 召回"
-  display_description: "Retrieve durable project, user, and decision context from friday before substantial work."
+  display_description: "开始较大的工作前，从 Friday 召回项目、个人偏好和既往决定等长期上下文。"
 ---
 
 # Recall

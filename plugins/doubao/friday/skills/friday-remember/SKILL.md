@@ -3,7 +3,7 @@ name: friday-remember
 description: Save short, confirmed-durable preferences, decisions, conventions, and summaries to friday with memory_write.
 metadata:
   display_name: "Friday 记忆"
-  display_description: "Save short, confirmed-durable preferences, decisions, conventions, and summaries to friday with memory_write."
+  display_description: "把确认要长期保留的偏好、决定、约定和工作总结保存到 Friday。"
 ---
 
 # Remember

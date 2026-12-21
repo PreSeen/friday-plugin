@@ -3,7 +3,7 @@ name: friday-document
 description: Upload authorized long files and documents to friday with document_upload so they become searchable memory.
 metadata:
   display_name: "Friday 文档上传"
-  display_description: "Upload authorized long files and documents to friday with document_upload so they become searchable memory."
+  display_description: "把用户授权的长文件和文档上传到 Friday，成为可检索的记忆。"
 ---
 
 # Document

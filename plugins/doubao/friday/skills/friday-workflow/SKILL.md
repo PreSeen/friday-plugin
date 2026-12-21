@@ -3,7 +3,7 @@ name: friday-workflow
 description: Use the Friday RSI tools to reuse Recipes before a task and learn reusable methods.
 metadata:
   display_name: "Friday Recipe"
-  display_description: "Use the Friday RSI tools to reuse Recipes before a task and learn reusable methods."
+  display_description: "做任务前先复用 Friday 中已有的 Recipe，完成后把可复用的方法学成 Recipe。"
 ---
 
 # Friday RSI Workflow

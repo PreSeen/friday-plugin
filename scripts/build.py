@@ -42,6 +42,14 @@ DOUBAO_SKILL_NAMES = {
     "workflow": "Friday Recipe",
 }
 
+# Doubao shows display_description in its Chinese store, so it gets Chinese text.
+DOUBAO_SKILL_DESCRIPTIONS = {
+    "recall": "开始较大的工作前，从 Friday 召回项目、个人偏好和既往决定等长期上下文。",
+    "remember": "把确认要长期保留的偏好、决定、约定和工作总结保存到 Friday。",
+    "document": "把用户授权的长文件和文档上传到 Friday，成为可检索的记忆。",
+    "workflow": "做任务前先复用 Friday 中已有的 Recipe，完成后把可复用的方法学成 Recipe。",
+}
+
 PROMPTS = {
     "recall": "Recall prior decisions for this project.",
     "remember": "Remember the durable conclusion from this task.",
@@ -146,11 +154,11 @@ def write_workbuddy(dest: Path, upstream: Path, m: dict, b: dict) -> None:
 
 def write_doubao(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     """Doubao package: plugin.json with the com.doubao extension, mcp.json, skills, icon."""
-    def metadata(name: str, description: str) -> str:
+    def metadata(name: str, _description: str) -> str:
         return (
             "metadata:\n"
             f"  display_name: {json.dumps(DOUBAO_SKILL_NAMES[name], ensure_ascii=False)}\n"
-            f"  display_description: {json.dumps(description, ensure_ascii=False)}\n"
+            f"  display_description: {json.dumps(DOUBAO_SKILL_DESCRIPTIONS[name], ensure_ascii=False)}\n"
         )
 
     write_skills(upstream, dest / "skills", metadata, prefix=True)
