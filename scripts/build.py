@@ -208,6 +208,8 @@ def write_qwenwork(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     (connector / "connector.json").write_text(dump(info), encoding="utf-8")
     mcp = {"mcpServers": {b["name"]: {"type": "http", "url": b["mcpUrl"], "auth_type": "oauth"}}}
     (connector / ".mcp.json").write_text(dump(mcp), encoding="utf-8")
+    (connector / "assets").mkdir()
+    shutil.copyfile(SOURCE / "logo.png", connector / "assets" / "icon.png")
 
     def front(name: str, _description: str) -> str:
         return (
