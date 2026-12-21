@@ -164,7 +164,7 @@ def write_doubao(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     manifest = {
         "name": b["name"],
         "version": m["version"],
-        "description": b["description"],
+        "description": b["descriptionZh"],
         "author": b["author"],
         "homepage": b["homepage"],
         "license": m["license"],
