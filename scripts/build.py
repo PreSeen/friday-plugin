@@ -5,6 +5,7 @@ The skills are not edited here. They come from PreSeen/cosens-plugin, at the com
 source/skills.lock, and are rebranded to Friday. Edit source/brand.json for the brand, URLs and
 Chinese text. This script writes:
   plugins/workbuddy/friday/   WorkBuddy plugin (Claude plugin layout, skills only)
+  plugins/workbuddy/connector/ WorkBuddy Connector market package (connector-meta.json, mcp.json)
   plugins/doubao/friday/      Doubao plugin (plugin.json with com.doubao, mcp.json, skills)
   plugins/qwenwork/friday/    Qwen Work: connector/ plus skills/ (separate uploads)
   .codebuddy-plugin/marketplace.json
@@ -152,6 +153,36 @@ def write_workbuddy(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
 
 
+def write_workbuddy_connector(dest: Path, upstream: Path, m: dict, b: dict) -> None:
+    """WorkBuddy's Connector market takes connector-meta.json + mcp.json + icon + skills/.
+    OAuth runs in WorkBuddy's cloud (auth_mode server-side, dynamic client registration)."""
+    dest.mkdir(parents=True)
+    meta = {
+        "name": b["displayName"],
+        "name_zh": b["displayNameZh"],
+        "name_en": b["displayName"],
+        "description": b["descriptionZh"],
+        "description_zh": b["descriptionZh"],
+        "description_en": b["description"],
+        "source": b["name"],
+        "type": "mcp",
+        "auth_mode": "server-side",
+        "version": m["version"],
+        "examples_zh": b["examplesZh"],
+        "examples_en": b["examplesEn"],
+        "minWorkbuddyVersion": "4.24.0",
+        "server_auth": {
+            "auth_type": "mcp_oauth",
+            "data": {"mcp_oauth": {"server_url": b["mcpUrl"], "scopes": b["oauthScopes"]}},
+        },
+    }
+    (dest / "connector-meta.json").write_text(dump(meta), encoding="utf-8")
+    mcp = {"mcpServers": {b["name"]: {"type": "streamableHttp", "url": b["mcpUrl"], "timeout": 30000}}}
+    (dest / "mcp.json").write_text(dump(mcp), encoding="utf-8")
+    shutil.copyfile(SOURCE / "logo.png", dest / "icon.png")
+    write_skills(upstream, dest / "skills", prefix=True)
+
+
 def write_doubao(dest: Path, upstream: Path, m: dict, b: dict) -> None:
     """Doubao package: plugin.json with the com.doubao extension, mcp.json, skills, icon."""
     def metadata(name: str, _description: str) -> str:
@@ -226,6 +257,7 @@ def generate(out: Path, upstream: Path) -> None:
     m = json.loads((upstream / "plugin.json").read_text(encoding="utf-8"))
     b = brand()
     write_workbuddy(out / "plugins" / "workbuddy" / b["name"], upstream, m, b)
+    write_workbuddy_connector(out / "plugins" / "workbuddy" / "connector", upstream, m, b)
     write_doubao(out / "plugins" / "doubao" / b["name"], upstream, m, b)
     write_qwenwork(out / "plugins" / "qwenwork" / b["name"], upstream, m, b)
     catalog = {
@@ -304,6 +336,7 @@ def main() -> int:
             for label in ("workbuddy", "doubao"):
                 path = build_zip(b["name"], m["version"], ROOT / "plugins" / label / b["name"], label)
                 print(f"Wrote {path.relative_to(ROOT)}")
+            print(f"Wrote {build_zip(b['name'], m['version'], ROOT / 'plugins' / 'workbuddy' / 'connector', 'workbuddy-connector').relative_to(ROOT)}")
             qwen = ROOT / "plugins" / "qwenwork" / b["name"]
             for label, plugin in (("qwenwork-connector", qwen / "connector"),
                                   *((f"qwenwork-skill-{d.name}", d) for d in sorted((qwen / "skills").iterdir()))):

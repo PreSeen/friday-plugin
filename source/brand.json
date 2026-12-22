@@ -11,5 +11,8 @@
   "shortDescriptionZh": "记忆与可复用 Recipe",
   "author": {"name": "星尘纪元", "url": "https://friday.stardust.ai/"},
   "category": "productivity",
-  "qwenworkCategory": "developer_tools"
+  "qwenworkCategory": "developer_tools",
+  "oauthScopes": "openid profile offline_access memory.read memory.write memory.document.upload rsi.read rsi.write",
+  "examplesZh": ["开始写周报前，召回我这个项目最近的决定", "记住：评审会固定在每周四下午", "把这份 PDF 上传到 Friday，之后可以检索", "查找整理周报的 Recipe 并按它执行"],
+  "examplesEn": ["Recall recent decisions on this project before I write the weekly report", "Remember: design reviews are every Thursday afternoon", "Upload this PDF to Friday so it is searchable later", "Find a Recipe for the weekly report and run it"]
 }
